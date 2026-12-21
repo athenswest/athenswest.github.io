@@ -50,6 +50,47 @@
     });
   }
 
+  // Text and blocks rise into view as they enter the screen (all browsers).
+  function reveal() {
+    const root = document.getElementById('app');
+    if (!('IntersectionObserver' in window)) { root.querySelectorAll('.rv').forEach((e) => e.classList.add('in')); return; }
+    const io = new IntersectionObserver((entries) => {
+      let i = 0;
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.style.setProperty('--d', (i++ * 0.09).toFixed(2) + 's');
+        en.target.classList.add('in'); io.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+    const scan = () => root.querySelectorAll('.rv:not([data-rvo])').forEach((e) => { e.setAttribute('data-rvo', ''); io.observe(e); });
+    scan(); new MutationObserver(scan).observe(root, { childList: true, subtree: true });
+  }
+
+  // Home page: the logo appears first, then settles into the header (once per visit).
+  function intro(then) {
+    const h = document.documentElement, box = document.getElementById('aw-intro');
+    if (!h.classList.contains('aw-intro') || !box) { then(); return; }
+    const mark = box.querySelector('.m'), target = document.getElementById('aw-logo');
+    let done = false;
+    const finish = () => {
+      if (done) return; done = true;
+      h.classList.remove('aw-intro', 'aw-intro-out');
+      try { sessionStorage.setItem('aw-intro', '1'); } catch (e) {}
+      then();
+    };
+    const fly = () => {
+      if (!target) { finish(); return; }
+      const a = mark.getBoundingClientRect(), t = target.getBoundingClientRect();
+      mark.style.transform = 'translate(' + (t.left - a.left) + 'px,' + (t.top - a.top) + 'px) scale(' + (t.width / a.width) + ')';
+      h.classList.add('aw-intro-out');
+      setTimeout(finish, 1000);
+    };
+    const skip = () => { clearTimeout(timer); finish(); };
+    const timer = setTimeout(fly, 1500);
+    box.addEventListener('click', skip, { once: true });
+    window.addEventListener('keydown', skip, { once: true });
+  }
+
   window.AW = {
     start(Component) {
       const app = document.getElementById('app');
@@ -62,6 +103,8 @@
       comp._store = store; AW.comp = comp;
       PetiteVue.createApp(store).mount('#app');
       overlays();
+      window.AW_READY = true;
+      intro(reveal);
       if (comp.componentDidMount) comp.componentDidMount();
       window.addEventListener('pagehide', () => comp.componentWillUnmount && comp.componentWillUnmount());
     }
