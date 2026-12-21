@@ -48,3 +48,17 @@ Until you do this, the Send button does nothing, so no inquiry is lost by accide
 ## Updating later
 
 Edit any file on GitHub with the pencil icon and commit, or upload a new version of a file with the same name. The site refreshes in about a minute.
+
+## Search and sharing
+
+- Every page ships fully rendered, so search engines and visitors without JavaScript see the real content. The interactive version takes over in the browser.
+- Each page has its own title, description, canonical URL, share image (images/og-image.jpg) and schema.org structured data.
+- `sitemap.xml` and `robots.txt` live at the site root. After a new upload, resubmit the sitemap in Google Search Console.
+- Film pages (work/<film>.html) are only built and listed in the sitemap once a film is confirmed as real, published work.
+
+## Performance and accessibility
+
+- Fonts (fonts/) and the page script (js/petite-vue.js) are served from this site, with no third-party requests.
+- The portrait ships as AVIF and WebP in three sizes, with a JPEG fallback. The logo is an optimized SVG.
+- Keyboard: a skip link, a focus trap and Escape-to-close for the film viewer and phone menu, with focus returned afterwards.
+- Motion is switched off for visitors who ask for reduced motion.

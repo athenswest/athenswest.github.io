@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://athenswest.github.io/sitemap.xml
