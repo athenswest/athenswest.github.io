@@ -74,11 +74,11 @@
     let done = false;
     const finish = () => {
       if (done) return; done = true;
-      h.classList.remove('aw-intro', 'aw-intro-out');
-      try { sessionStorage.setItem('aw-intro', '1'); } catch (e) {}
+      h.classList.remove('aw-intro', 'aw-intro-out', 'aw-intro-rm');
       then();
     };
     const fly = () => {
+      if (h.classList.contains('aw-intro-rm')) { h.classList.add('aw-intro-out'); setTimeout(finish, 550); return; }
       if (!target) { finish(); return; }
       const a = mark.getBoundingClientRect(), t = target.getBoundingClientRect();
       mark.style.transform = 'translate(' + (t.left - a.left) + 'px,' + (t.top - a.top) + 'px) scale(' + (t.width / a.width) + ')';
